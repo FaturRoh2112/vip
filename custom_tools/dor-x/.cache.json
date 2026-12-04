@@ -1,0 +1,409 @@
+{
+  "6287772090801_segments": {
+    "value": {
+      "loyalty": {
+        "current_point": 984,
+        "tier_name": "Silver"
+      },
+      "notification": [
+        {
+          "brief_message": "Paket Xtra Kuota Cat",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Paket Xtra Kuota CatchPlay 2GB, 2hr Anda sudah tidak aktif. Gunakan terus kartu Anda dan temukan penawaran paket menarik di myXL ",
+          "is_read": true,
+          "notification_id": "4822450998",
+          "timestamp": "2026-11-29T23:14:07.000+00:00"
+        },
+        {
+          "brief_message": "Bonus Kuota YouTube ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Bonus Kuota YouTube 15GB sdh aktif s.d 27-Dec-26 00.00. Nikmati kuota utk akses YouTube seharian. Aktifkan pkt menarik lainnya di myXL. Info: xl.co.id/LC",
+          "is_read": false,
+          "notification_id": "4819410382",
+          "timestamp": "2026-11-28T21:10:12.000+00:00"
+        },
+        {
+          "brief_message": "Bonus Kuota Streamin",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Bonus Kuota Streaming 15GB sdh aktif s.d 27-Dec-26 00.00. Nikmati kuota utk akses Streaming seharian. Aktifkan pkt menarik lainnya di myXL. Info: xl.co.id/LC",
+          "is_read": false,
+          "notification_id": "4819410331",
+          "timestamp": "2026-11-28T21:10:11.000+00:00"
+        },
+        {
+          "brief_message": "Bonus Kuota Social M",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Bonus Kuota Social Media 15GB sdh aktif s.d 27-Dec-26 00.00. Nikmati kuota utk akses Social Media seharian. Aktifkan pkt menarik lainnya di myXL. Info: xl.co.id/LC",
+          "is_read": false,
+          "notification_id": "4819410914",
+          "timestamp": "2026-11-28T21:10:10.000+00:00"
+        },
+        {
+          "brief_message": "Bonus Kuota TikTok 1",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Bonus Kuota TikTok 15GB sdh aktif s.d 27-Dec-26 00.00. Nikmati kuota utk akses TikTok seharian. Aktifkan pkt menarik lainnya di myXL. Info: xl.co.id/LC",
+          "is_read": false,
+          "notification_id": "4819410017",
+          "timestamp": "2026-11-28T21:10:08.000+00:00"
+        },
+        {
+          "brief_message": "Bonus Kuota Facebook",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Bonus Kuota Facebook 15GB sdh aktif s.d 27-Dec-26 00.00. Nikmati kuota utk akses Facebook seharian. Aktifkan pkt menarik lainnya di myXL. Info: xl.co.id/LC",
+          "is_read": false,
+          "notification_id": "4819410125",
+          "timestamp": "2026-11-28T21:10:08.000+00:00"
+        },
+        {
+          "brief_message": "Bonus Kuota WhatsApp",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Bonus Kuota WhatsApp 15GB sdh aktif s.d 27-Dec-26 00.00. Nikmati kuota utk akses WhatsApp seharian. Aktifkan pkt menarik lainnya di myXL. Info: xl.co.id/LC",
+          "is_read": false,
+          "notification_id": "4819410181",
+          "timestamp": "2026-11-28T21:10:08.000+00:00"
+        },
+        {
+          "brief_message": "Bonus Kuota Instagra",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Bonus Kuota Instagram 15GB sdh aktif s.d 27-Dec-26 00.00. Nikmati kuota utk akses Instagram seharian. Aktifkan pkt menarik lainnya di myXL. Info: xl.co.id/LC",
+          "is_read": false,
+          "notification_id": "4819410224",
+          "timestamp": "2026-11-28T21:10:07.000+00:00"
+        },
+        {
+          "brief_message": "Bonus Kuota Games 15",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Bonus Kuota Games 15GB sdh aktif s.d 27-Dec-26 00.00. Nikmati kuota utk akses Games seharian. Aktifkan pkt menarik lainnya di myXL. Info: xl.co.id/LC",
+          "is_read": false,
+          "notification_id": "4819410166",
+          "timestamp": "2026-11-28T21:10:07.000+00:00"
+        },
+        {
+          "brief_message": "Selamat Anda berhak ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Selamat Anda berhak untuk mendapatkan bonus aktivasi paket dari myXL. Tukarkan bonus anda di : https://myxlapp.page.link/bns sebelum 29 Dec 2026",
+          "is_read": true,
+          "notification_id": "4819331719",
+          "timestamp": "2026-11-28T20:15:10.000+00:00"
+        },
+        {
+          "brief_message": "Pembelian Xtra Combo",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Pembelian Xtra Combo Plus 3GB dengan QRIS Payment berhasil. Trx ID 669262797505",
+          "is_read": true,
+          "notification_id": "4819331462",
+          "timestamp": "2026-11-28T20:15:01.000+00:00"
+        },
+        {
+          "brief_message": "Anda dpt 300 XL Poin",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Anda dpt 300 XL Poin dr aktivasi/perpanjangan Xtra Combo Plus 3GB. Poin berlaku s.d. 31 Desember 2026. Tukar poin dgn penawaran eksklusif di bit.ly/XLPoin",
+          "is_read": true,
+          "notification_id": "4819331348",
+          "timestamp": "2026-11-28T20:15:01.000+00:00"
+        },
+        {
+          "brief_message": "Xtra Combo Plus 3GB ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Xtra Combo Plus 3GB telah aktif. Cek Penawaran SPECIAL tiap hari di myxlapp.page.link/xlucl ",
+          "is_read": true,
+          "notification_id": "4819330614",
+          "timestamp": "2026-11-28T20:14:57.000+00:00"
+        },
+        {
+          "brief_message": "Maaf, Bonus Kuota Ti",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Maaf, Bonus Kuota TikTok hanya berlaku untuk pelanggan yang sudah memiliki XTRA Combo Plus/ XTRA Combo VIP Plus.",
+          "is_read": true,
+          "notification_id": "4819325569",
+          "timestamp": "2026-11-28T20:11:27.000+00:00"
+        },
+        {
+          "brief_message": "Maaf, Bonus Kuota Yo",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Maaf, Bonus Kuota YouTube hanya berlaku untuk pelanggan yang sudah memiliki XTRA Combo Plus/ XTRA Combo VIP Plus.",
+          "is_read": true,
+          "notification_id": "4819326208",
+          "timestamp": "2026-11-28T20:11:02.000+00:00"
+        },
+        {
+          "brief_message": "Maaf, Bonus Kuota Fa",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Maaf, Bonus Kuota Facebook hanya berlaku untuk pelanggan yang sudah memiliki XTRA Combo Plus/ XTRA Combo VIP Plus.",
+          "is_read": true,
+          "notification_id": "4819325333",
+          "timestamp": "2026-11-28T20:10:41.000+00:00"
+        },
+        {
+          "brief_message": "Maaf, Bonus Kuota In",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Maaf, Bonus Kuota Instagram hanya berlaku untuk pelanggan yang sudah memiliki XTRA Combo Plus/ XTRA Combo VIP Plus.",
+          "is_read": true,
+          "notification_id": "4819324563",
+          "timestamp": "2026-11-28T20:10:20.000+00:00"
+        },
+        {
+          "brief_message": "Mohon maaf saat ini ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Mohon maaf saat ini transaksi Anda tidak dapat diproses. Cobalah beberapa saat lagi",
+          "is_read": true,
+          "notification_id": "4819323869",
+          "timestamp": "2026-11-28T20:09:52.000+00:00"
+        },
+        {
+          "brief_message": "Paket Xtra Kuota Cat",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Paket Xtra Kuota CatchPlay 2GB, 2hr akan diperpanjang jam 12 malam ini. Pastikan pulsa Anda sudah mencukupi. Info 817",
+          "is_read": false,
+          "notification_id": "4820576876",
+          "timestamp": "2026-11-28T18:40:01.000+00:00"
+        },
+        {
+          "brief_message": "Xtra Kuota CatchPlay",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Xtra Kuota CatchPlay XL Poin 2GB, 2hr Anda sudah aktif. Nikmati kuota CatchPlay 24jam s/d 29-Nov-26 jam 00:00. Cek kuota/stop paket di myXL.",
+          "is_read": true,
+          "notification_id": "4817758910",
+          "timestamp": "2026-11-27T18:30:10.000+00:00"
+        },
+        {
+          "brief_message": "Anda masih memiliki ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Anda masih memiliki bonus dari pembelian paket Xtra Combo Flex. Aktifkan bonus Anda di bit.ly/xlbnsob6 atau membalas SMS ini dgn 'Y'",
+          "is_read": true,
+          "notification_id": "4810643969",
+          "timestamp": "2026-11-25T19:04:57.000+00:00"
+        },
+        {
+          "brief_message": "Emergency Quota 250M",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Emergency Quota 250MB, 1hr Anda sudah berakhir. Ayo aktifkan paket Internet lainnya di myXL atau berlaku tarif dasar. Info: xl.co.id/LC",
+          "is_read": true,
+          "notification_id": "4796935482",
+          "timestamp": "2026-11-21T00:46:04.000+00:00"
+        },
+        {
+          "brief_message": "Anda dpt 220 XL Poin",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Anda dpt 220 XL Poin dr aktivasi/perpanjangan Xtra Combo Flex S. Poin berlaku s.d. 31 Desember 2026. Tukar poin dgn penawaran eksklusif di bit.ly/XLPoin",
+          "is_read": true,
+          "notification_id": "4798021279",
+          "timestamp": "2026-11-20T20:03:21.000+00:00"
+        },
+        {
+          "brief_message": "Pembelian Xtra Combo",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Pembelian Xtra Combo Flex S dengan QRIS Payment berhasil. Trx ID 669258897062",
+          "is_read": true,
+          "notification_id": "4798020618",
+          "timestamp": "2026-11-20T20:03:21.000+00:00"
+        },
+        {
+          "brief_message": "Emergency Quota 250M",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Emergency Quota 250MB, 1hr Anda sudah aktif. Nikmati kuota 24jam s/d 20-Nov-26 jam 00:00. Cek kuota/stop paket di myXL. Info: xl.co.id/LC",
+          "is_read": true,
+          "notification_id": "4794748160",
+          "timestamp": "2026-11-20T05:26:10.000+00:00"
+        },
+        {
+          "brief_message": "Anda dpt 121 XL Poin",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Anda dpt 121 XL Poin dr aktivasi/perpanjangan Packet Xtra Kuota 30GB, 30hr, 12150. Poin berlaku s.d. 31 Desember 2026. Tukar poin dgn penawaran eksklusif di bit.ly/XLPoin",
+          "is_read": true,
+          "notification_id": "4794489708",
+          "timestamp": "2026-11-20T03:19:05.000+00:00"
+        },
+        {
+          "brief_message": "Xtra Kuota 30GB, 30h",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Xtra Kuota 30GB, 30hr sdh aktif. Nikmati 1GB (Youtube,Instagram,Facebook,WhatsApp,LINE,BBM), 14GB (iFlix), 15GB (jam 01-06). Berlaku s.d 19-Dec-26 jam 00.00",
+          "is_read": true,
+          "notification_id": "4794489735",
+          "timestamp": "2026-11-20T03:19:05.000+00:00"
+        },
+        {
+          "brief_message": "Mohon maaf saat ini ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Mohon maaf saat ini transaksi Anda tidak dapat diproses. Cobalah beberapa saat lagi",
+          "is_read": true,
+          "notification_id": "4793595225",
+          "timestamp": "2026-11-19T21:18:58.000+00:00"
+        },
+        {
+          "brief_message": "Mohon maaf saat ini ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Mohon maaf saat ini transaksi Anda tidak dapat diproses. Cobalah beberapa saat lagi",
+          "is_read": true,
+          "notification_id": "4793590301",
+          "timestamp": "2026-11-19T21:15:10.000+00:00"
+        },
+        {
+          "brief_message": "Mohon maaf saat ini ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Mohon maaf saat ini transaksi Anda tidak dapat diproses. Cobalah beberapa saat lagi",
+          "is_read": true,
+          "notification_id": "4793586223",
+          "timestamp": "2026-11-19T21:12:40.000+00:00"
+        },
+        {
+          "brief_message": "Mohon maaf saat ini ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Mohon maaf saat ini transaksi Anda tidak dapat diproses. Cobalah beberapa saat lagi",
+          "is_read": true,
+          "notification_id": "4793585944",
+          "timestamp": "2026-11-19T21:12:03.000+00:00"
+        },
+        {
+          "brief_message": "Anda dpt 59 XL Poin ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Anda dpt 59 XL Poin dr aktivasi/perpanjangan Packet Xtra Kuota 30GB, 30hr, 11.900. Poin berlaku s.d. 31 Desember 2026. Tukar poin dgn penawaran eksklusif di bit.ly/XLPoin",
+          "is_read": true,
+          "notification_id": "4774376906",
+          "timestamp": "2026-11-13T05:46:46.000+00:00"
+        },
+        {
+          "brief_message": "Pkt Xtra Kuota 30GB,",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Pkt Xtra Kuota 30GB,30hr Anda sudah berakhir. Ayo aktifkan paket Internet lainnya di Aplikasi myXL. Info: xl.co.id/LC",
+          "is_read": true,
+          "notification_id": "4772906771",
+          "timestamp": "2026-11-13T05:11:01.000+00:00"
+        },
+        {
+          "brief_message": "Anda mendapat Bonus ",
+          "category": "others",
+          "category_title": "Others",
+          "full_message": "Anda mendapat Bonus VIDIO Platinum Mobile 30hr. Pastikan Anda menggunakan nomor ini utk klaim bonus di http://bit.ly/bnsvidio .S&K berlaku",
+          "is_read": true,
+          "notification_id": "4773018975",
+          "timestamp": "2026-11-12T18:29:29.000+00:00"
+        }
+      ],
+      "special_packages": [
+        {
+          "name": "FlexMax (65GB 12X) 28 Hari",
+          "kode_paket": "U0NfX-16TWskbjcm-0ah_tZIOcJ4vmk2xHcAuWa5a-oskgAuYahe5fKFQazQtn-m6SbS0N3tEJWJ8QVlvEM8rFWazY4kvlpUF_UQGPivJXb2Vy9--TmXrN5uPWTIX57HZCGMJ9Tz_ycFZxEWzga-lXP7GOpv7PHWFxlaUj9hXVvMzjXmVoVp12A",
+          "original_price": 0,
+          "diskon_price": 1200000,
+          "diskon_percent": 0,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "FlexMax (22GB) 28 Hari",
+          "kode_paket": "U0NfX6-4aK3wI4XvKIyz7lqBFftl_JaKsdUtAffkAT_P4aJVBRg4hodl8Dplvb9m5ZIEr14RbK9W_5gTLrCwFeQy99kwHe1Mnc1mvJkClOOD8w3j4n1lykpX_-va5CTRl8oxAu7NZjCZvNb0JzrCuidW4oZKSPXTyNc2SOw133faAOjXwFy-Uno",
+          "original_price": 60000,
+          "diskon_price": 50000,
+          "diskon_percent": 17,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "FlexMax (100GB) 28 Hari",
+          "kode_paket": "U0NfX-y_4bcoDu3BKRAZgqbuLZCRP3U6hlTtz09l1mpm8ibzU7Wjrmx5-SU6yfMSWpPPl3vNKUKO01sFf1ucGWKQBEbhZdImHi6XS84SYI8LtGAiSDMGi20oOdJzcTPhDa2pipCssFcvRiguca1iNLW8kgFzsFE3-OASmWXzfEcJhWBu383JXBCdEqA",
+          "original_price": 125000,
+          "diskon_price": 100000,
+          "diskon_percent": 20,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "FlexMax (22GB) 28 Hari",
+          "kode_paket": "U0NfX8AzD3oVEZw90Xeoc65gq2TPDNXCvWVhjINVDYXkyE9lj4fJGMfAJ2ZyEbk9q9soEvYwP-r6yL_gWbWgJ6yvYoR_G385a8oh-yG8MQsRJN4Huly3AsYVU1wbhMcZwQUqCmCwG43Q6qTWgruyxx250UnqQ4a2-ggZYNI41Dqj0m0E54ByCnM",
+          "original_price": 0,
+          "diskon_price": 60000,
+          "diskon_percent": 0,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "FlexMini (9GB) 14 Hari",
+          "kode_paket": "U0NfX9om2LwiZLQ-VdKWVTfXcA0KOOkqQQGfNEwmPp-av1hTrO2DU-t7rlD0MUL8CiWgx7wWnjQC956sY5TIECGoQoOA_xG3yWlB7XV_7YDr8IRXfAtzlUtTtZhw9zZK3xWGB0ncedceCtdLRMyE0mQdM-P8U7gQ5u4aDnqKvlYoPRV-QXHdKZTSdzk",
+          "original_price": 0,
+          "diskon_price": 30000,
+          "diskon_percent": 0,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "FlexMax (28GB) 28 Hari",
+          "kode_paket": "U0NfXxhKAv35Fe4rBGe73UhSVzCveR9dH3T9oLnlea3nYj98OVVXo_WBSC2z7ZIZTO8wScwHHbTR5AK3txBOe9bT2-m-sWgbfCGyMG7nOn9aFMZVobp_XLVLLfAfV-IbpGLOfTHjKwmOxbEyDraXeMBbOODvtNwKL7LKpet07ihMH34LozZdxQU",
+          "original_price": 0,
+          "diskon_price": 70000,
+          "diskon_percent": 0,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "FlexMini (15GB) 14 Hari",
+          "kode_paket": "U0NfX4PtGCtBPlJKGdnoes2vsicF5RLTTBjeM2bPW-geTb214OfAucACpkNTFCYhEbvkGEPUgqXF_kWCUOqHZjVp9OpDeEARBrTefHC47v2ZWF54jn7WiqfwCL3wvrl-PYSs_gqckmdszB-b2i2hwapSCc8TxHeMJR0hG_nCeU0N-kofO_mS8hFOdlU",
+          "original_price": 0,
+          "diskon_price": 40000,
+          "diskon_percent": 0,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "Xtra Combo Plus (9GB) 28 Hari",
+          "kode_paket": "U0NfX5TRhvnNLxaQ35U7HdCRxjdnBy88Z7wPje7ZHbhhXwIdAIAxPU0beUd4-_eRfbugqHDr-Nat4TresQ0ZulBJadHH_90b_tU_NknPBH-jO51StVBf--CgSQGV6T6Wd9CgVKx_wtbqlpDR0yorC8JfVqxexWTgzzkCpq9N4qJduaEnybLvSYs",
+          "original_price": 0,
+          "diskon_price": 40000,
+          "diskon_percent": 0,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "Xtra Combo Plus (20GB) 28 Hari",
+          "kode_paket": "U0NfX7n6lOcA3CTSmaq5fIcD5UKkjC2MgGXxKuakVYrV2C_UUGz33IjEQROTkeRH-gtb7xwGwzgsnl9NDmzOlGv60BaQZ_0fBbdw9kGEJQ9XUbxMMqjx-9oexAIXIS-GyIp8CPH3sRr_YkGzhVYBwCvwH9d0Y-hNFY7qQeVuH0YJSNDuQFPK25s",
+          "original_price": 0,
+          "diskon_price": 61500,
+          "diskon_percent": 0,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "Xtra Combo VIP Plus (VIP 26.5GB) 30 Hari",
+          "kode_paket": "U0NfX9yHWB-IIZLPhHrLgtHHMcQs_pK_bHmYuvSwg0mGgrrs-sklwiqfj6V48wGdIStarVBQ0rDgZWgBSQeD6XOKZJHa5iWYyIlsaWdLpVFGV8uz9WxWJL9_Lmcfs8otOU5MtDp4tF9-1ZPJo8iJP30Q5MwdVHLPHTaxrbJj8VFojlkbCQIpW9R9",
+          "original_price": 0,
+          "diskon_price": 73000,
+          "diskon_percent": 0,
+          "kuota_gb": 0.0
+        },
+        {
+          "name": "Xtra Combo VIP Plus (VIP 46GB) 30 Hari",
+          "kode_paket": "U0NfX6kDtIuGsV9y9EEdtWzrTZRE8iDGcO7jWVxlvjMNjGypDWITwsgrYmIQOX1_9PO39IGBhpdARI8W0WFjXX9VITFkP3JaksJd69dFNc0ZKO8c559JNlVR-S7YpjLCEwfGYjkg0YRHZJjYtp0DxxCHypQCj0hceEQigHoztgC0M10kG0WE5D2-",
+          "original_price": 0,
+          "diskon_price": 100000,
+          "diskon_percent": 0,
+          "kuota_gb": 0.0
+        }
+      ]
+    },
+    "time": 73907.724966942
+  }
+}

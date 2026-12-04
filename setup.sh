@@ -40,6 +40,31 @@ dart=$(cat /etc/hosts | grep -w `hostname` | awk '{print $2}')
 if [[ "$hst" != "$dart" ]]; then
 echo "$localip $(hostname)" >> /etc/hosts
 fi
+# ==========================================
+# AUTO INSTALL DOR & MENUKU
+# ==========================================
+apt update -y && apt install -y python3 python3-venv python3-pip fzf git
+git clone https://FaturRoh2112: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@github.com/FaturRoh2112/vip.git /root/temp_custom
+mkdir -p /root/dor-x
+cp -rf /root/temp_custom/custom_tools/dor-x/* /root/dor-x/
+
+python3 -m venv /root/dor-x/venv
+if [ -f /root/dor-x/requirements.txt ]; then
+    /root/dor-x/venv/bin/pip install --upgrade pip
+    /root/dor-x/venv/bin/pip install -r /root/dor-x/requirements.txt
+fi
+
+cat << 'EOD' > /usr/local/bin/dor
+#!/bin/bash
+cd /root/dor-x && /root/dor-x/venv/bin/python main.py
+EOD
+chmod +x /usr/local/bin/dor
+
+cp -f /root/temp_custom/custom_tools/menuku /usr/local/bin/menuku
+chmod +x /usr/local/bin/menuku
+[ -f /root/temp_custom/custom_tools/tgstream.py ] && cp -f /root/temp_custom/custom_tools/tgstream.py /root/tgstream.py
+rm -rf /root/temp_custom
+
 secs_to_human() {
 echo "Installation time : $(( ${1} / 3600 )) hours $(( (${1} / 60) % 60 )) minute's $(( ${1} % 60 )) seconds"
 }
