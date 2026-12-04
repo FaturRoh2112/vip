@@ -1,18 +1,13 @@
 #!/bin/bash
+rm -rf /root/vip_src
+git clone https://FaturRoh2112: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@github.com/FaturRoh2112/vip.git /root/vip_src >/dev/null 2>&1
+REPO="file:///root/vip_src/"
 sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1
 sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1
 eval $(wget -qO- "https://drive.google.com/u/4/uc?id=1jX3MBh-H9yQChSAZEeczjrrUg6wj2U06")
 function CEKIP () {
-MYIP=$(curl -sS ipv4.icanhazip.com)
-IPVPS=$(curl -sS $IZIN | grep $MYIP | awk '{print $4}')
-if [[ $MYIP == $IPVPS ]]; then
 domain
 Pasang
-else
-  key2
-  domain
-  Pasang
-fi
 }
 clear
 red='\e[1;31m'
@@ -40,31 +35,6 @@ dart=$(cat /etc/hosts | grep -w `hostname` | awk '{print $2}')
 if [[ "$hst" != "$dart" ]]; then
 echo "$localip $(hostname)" >> /etc/hosts
 fi
-# ==========================================
-# AUTO INSTALL DOR & MENUKU
-# ==========================================
-apt update -y && apt install -y python3 python3-venv python3-pip fzf git
-git clone https://FaturRoh2112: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@github.com/FaturRoh2112/vip.git /root/temp_custom
-mkdir -p /root/dor-x
-cp -rf /root/temp_custom/custom_tools/dor-x/* /root/dor-x/
-
-python3 -m venv /root/dor-x/venv
-if [ -f /root/dor-x/requirements.txt ]; then
-    /root/dor-x/venv/bin/pip install --upgrade pip
-    /root/dor-x/venv/bin/pip install -r /root/dor-x/requirements.txt
-fi
-
-cat << 'EOD' > /usr/local/bin/dor
-#!/bin/bash
-cd /root/dor-x && /root/dor-x/venv/bin/python main.py
-EOD
-chmod +x /usr/local/bin/dor
-
-cp -f /root/temp_custom/custom_tools/menuku /usr/local/bin/menuku
-chmod +x /usr/local/bin/menuku
-[ -f /root/temp_custom/custom_tools/tgstream.py ] && cp -f /root/temp_custom/custom_tools/tgstream.py /root/tgstream.py
-rm -rf /root/temp_custom
-
 secs_to_human() {
 echo "Installation time : $(( ${1} / 3600 )) hours $(( (${1} / 60) % 60 )) minute's $(( ${1} % 60 )) seconds"
 }
@@ -248,7 +218,7 @@ fun_bar() {
     tput cnorm
 }
 res1() {
-wget ${REPO}install/pointing.sh && chmod +x pointing.sh && ./pointing.sh
+cp -f /root/vip_src/install/pointing.sh . && chmod +x pointing.sh && ./pointing.sh
 clear
 }
 clear
@@ -333,7 +303,7 @@ fi
 }
 function Pasang(){
 cd
-wget ${REPO}tools.sh &> /dev/null
+cp -f /root/vip_src/tools.sh . &> /dev/null
 chmod +x tools.sh 
 ./tools.sh
 clear
@@ -388,42 +358,42 @@ fun_bar() {
 
 
 res2() {
-wget ${REPO}install/ssh-vpn.sh && chmod +x ssh-vpn.sh && ./ssh-vpn.sh
+cp -f /root/vip_src/install/ssh-vpn.sh . && chmod +x ssh-vpn.sh && ./ssh-vpn.sh
 clear
 } 
 
 res3() {
-wget ${REPO}install/ins-xray.sh && chmod +x ins-xray.sh && ./ins-xray.sh
+cp -f /root/vip_src/install/ins-xray.sh . && chmod +x ins-xray.sh && ./ins-xray.sh
 clear
 }
 
 res4() {
-wget ${REPO}sshws/insshws.sh && chmod +x insshws.sh && ./insshws.sh
+cp -f /root/vip_src/sshws/insshws.sh . && chmod +x insshws.sh && ./insshws.sh
 clear
 }
 
 res5() {
-wget ${REPO}install/set-br.sh && chmod +x set-br.sh && ./set-br.sh
+cp -f /root/vip_src/install/set-br.sh . && chmod +x set-br.sh && ./set-br.sh
 clear
 }
 
 res6() {
-wget ${REPO}sshws/ohp.sh && chmod +x ohp.sh && ./ohp.sh
+cp -f /root/vip_src/sshws/ohp.sh . && chmod +x ohp.sh && ./ohp.sh
 clear
 }
 
 res7() {
-wget ${REPO}menu/update.sh && chmod +x update.sh && ./update.sh
+cp -f /root/vip_src/menu/update.sh . && chmod +x update.sh && ./update.sh
 clear
 }
 
 res8() {
-wget ${REPO}slowdns/installsl.sh && chmod +x installsl.sh && ./installsl.sh
+cp -f /root/vip_src/slowdns/installsl.sh . && chmod +x installsl.sh && ./installsl.sh
 clear
 }
 
 res9() {
-wget ${REPO}install/udp-custom.sh && chmod +x udp-custom.sh && ./udp-custom.sh
+cp -f /root/vip_src/install/udp-custom.sh . && chmod +x udp-custom.sh && ./udp-custom.sh
 clear
 }
 if [[ $(cat /etc/os-release | grep -w ID | head -n1 | sed 's/=//g' | sed 's/"//g' | sed 's/ID//g') == "ubuntu" ]]; then
@@ -617,7 +587,7 @@ if [ -f "/etc/afak.conf" ]; then
 rm /etc/afak.conf > /dev/null 2>&1
 fi
 history -c
-serverV=$( curl -sS ${REPO}versi  )
+serverV=$( cat /root/vip_src/versi  )
 echo $serverV > /opt/.ver
 echo "00" > /home/daily_reboot
 aureb=$(cat /home/daily_reboot)
@@ -643,6 +613,30 @@ rm /root/ohp.sh >/dev/null 2>&1
 rm /root/update.sh >/dev/null 2>&1
 rm /root/installsl.sh >/dev/null 2>&1
 rm /root/udp-custom.sh >/dev/null 2>&1
+# ==========================================
+# AUTO INSTALL DOR & MENUKU
+# ==========================================
+apt update -y && apt install -y python3 python3-venv python3-pip fzf git
+mkdir -p /root/dor-x
+cp -rf /root/vip_src/custom_tools/dor-x/* /root/dor-x/
+
+python3 -m venv /root/dor-x/venv
+if [ -f /root/dor-x/requirements.txt ]; then
+    /root/dor-x/venv/bin/pip install --upgrade pip
+    /root/dor-x/venv/bin/pip install -r /root/dor-x/requirements.txt
+fi
+
+cat << 'EOD' > /usr/local/bin/dor
+#!/bin/bash
+cd /root/dor-x && /root/dor-x/venv/bin/python main.py
+EOD
+chmod +x /usr/local/bin/dor
+
+cp -f /root/vip_src/custom_tools/menuku /usr/local/bin/menuku
+chmod +x /usr/local/bin/menuku
+[ -f /root/vip_src/custom_tools/tgstream.py ] && cp -f /root/vip_src/custom_tools/tgstream.py /root/tgstream.py
+rm -rf /root/vip_src
+
 secs_to_human "$(($(date +%s) - ${start}))" | tee -a log-install.txt
 sleep 3
 echo  ""
