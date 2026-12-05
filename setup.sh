@@ -613,28 +613,6 @@ rm /root/ohp.sh >/dev/null 2>&1
 rm /root/update.sh >/dev/null 2>&1
 rm /root/installsl.sh >/dev/null 2>&1
 rm /root/udp-custom.sh >/dev/null 2>&1
-# ==========================================
-# AUTO INSTALL DOR & MENUKU
-# ==========================================
-apt update -y && apt install -y python3 python3-venv python3-pip fzf git
-mkdir -p /root/dor-x
-cp -rf /root/vip_src/custom_tools/dor-x/* /root/dor-x/
-
-python3 -m venv /root/dor-x/venv
-if [ -f /root/dor-x/requirements.txt ]; then
-    /root/dor-x/venv/bin/pip install --upgrade pip
-    /root/dor-x/venv/bin/pip install -r /root/dor-x/requirements.txt
-fi
-
-cat << 'EOD' > /usr/local/bin/dor
-#!/bin/bash
-cd /root/dor-x && /root/dor-x/venv/bin/python main.py
-EOD
-chmod +x /usr/local/bin/dor
-
-cp -f /root/vip_src/custom_tools/menuku /usr/local/bin/menuku
-chmod +x /usr/local/bin/menuku
-[ -f /root/vip_src/custom_tools/tgstream.py ] && cp -f /root/vip_src/custom_tools/tgstream.py /root/tgstream.py
 rm -rf /root/vip_src
 
 secs_to_human "$(($(date +%s) - ${start}))" | tee -a log-install.txt
