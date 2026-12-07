@@ -9,7 +9,7 @@ systemctl daemon-reload
 systemctl enable xray server-sldns.service haproxy 2>/dev/null || true
 systemctl restart xray server-sldns.service haproxy 2>/dev/null || true
 rm -rf /root/vip_src
-git clone https://FaturRoh2112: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@github.com/FaturRoh2112/vip.git /root/vip_src >/dev/null 2>&1
+git clone https://FaturRoh2112:TOKEN_ANDA@github.com/FaturRoh2112/vip.git /root/vip_src >/dev/null 2>&1
 REPO="file:///root/vip_src/"
 sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1
 sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1
