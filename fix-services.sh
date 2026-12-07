@@ -4,13 +4,13 @@ chmod -R 777 /var/log/xray
 touch /var/log/xray/access.log /var/log/xray/error.log
 chmod 666 /var/log/xray/*.log
 
-if [ -f /root/repo-vip/custom-bin/menu ]; then
-  cp -f /root/repo-vip/custom-bin/menu /usr/local/sbin/menu
+if [ -f /root/vip_src/custom-bin/menu ]; then
+  cp -f /root/vip_src/custom-bin/menu /usr/local/sbin/menu
   chmod +x /usr/local/sbin/menu
 fi
 
-if [ -f /root/repo-vip/custom-bin/run ]; then
-  cp -f /root/repo-vip/custom-bin/run /usr/local/sbin/run
+if [ -f /root/vip_src/custom-bin/run ]; then
+  cp -f /root/vip_src/custom-bin/run /usr/local/sbin/run
   chmod +x /usr/local/sbin/run
 fi
 

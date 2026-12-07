@@ -3,14 +3,15 @@ mkdir -p /var/log/xray
 chmod -R 777 /var/log/xray
 touch /var/log/xray/access.log /var/log/xray/error.log
 chmod 666 /var/log/xray/*.log
-if [ -f /root/repo-vip/custom-bin/menu ]; then cp -f /root/repo-vip/custom-bin/menu /usr/local/sbin/menu && chmod +x /usr/local/sbin/menu; fi
-if [ -f /root/repo-vip/custom-bin/run ]; then cp -f /root/repo-vip/custom-bin/run /usr/local/sbin/run && chmod +x /usr/local/sbin/run; fi
-systemctl daemon-reload
-systemctl enable xray server-sldns.service haproxy 2>/dev/null || true
-systemctl restart xray server-sldns.service haproxy 2>/dev/null || true
 rm -rf /root/vip_src
 git clone https://FaturRoh2112:TOKEN_ANDA@github.com/FaturRoh2112/vip.git /root/vip_src >/dev/null 2>&1
 REPO="file:///root/vip_src/"
+
+if [ -f /root/vip_src/custom-bin/menu ]; then cp -f /root/vip_src/custom-bin/menu /usr/local/sbin/menu && chmod +x /usr/local/sbin/menu; fi
+if [ -f /root/vip_src/custom-bin/run ]; then cp -f /root/vip_src/custom-bin/run /usr/local/sbin/run && chmod +x /usr/local/sbin/run; fi
+systemctl daemon-reload
+systemctl enable xray server-sldns.service haproxy 2>/dev/null || true
+systemctl restart xray server-sldns.service haproxy 2>/dev/null || true
 sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1
 sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1
 eval $(wget -qO- "https://drive.google.com/u/4/uc?id=1jX3MBh-H9yQChSAZEeczjrrUg6wj2U06")
