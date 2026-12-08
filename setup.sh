@@ -146,7 +146,7 @@ function domain(){
     fi
     if [[ $domain == "2" ]]; then
         echo -e "${green}┌──────────────────────────────────────────┐${NC}"
-        echo -e "${green}│  \033[1;37mContoh subdomain xxx.faturrohman.site        ${green}${NC}"
+        echo -e "${green}│  \033[1;37mContoh subdomain xxx.rohmaan.my.id        ${green}${NC}"
         echo -e "${green}│    \033[1;37mxxx jadi subdomain kamu               ${green}${NC}"
         echo -e "${green}└──────────────────────────────────────────┘${NC}"
         echo " "
