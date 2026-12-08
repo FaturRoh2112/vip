@@ -384,6 +384,10 @@ if [ -f /root/vip_src/custom-bin/run ]; then
     cp -f /root/vip_src/custom-bin/run /usr/local/sbin/run && chmod +x /usr/local/sbin/run
 fi
 
+serverV=$(cat /root/vip_src/versi 2>/dev/null)
+echo "$serverV" > /opt/.ver
+echo "00" > /home/daily_reboot
+
 cat> /root/.profile << END
 if [ "$BASH" ]; then
     if [ -f ~/.bashrc ]; then
@@ -399,21 +403,29 @@ chmod 644 /root/.profile
 rm -f /root/log-install.txt /etc/afak.conf >/dev/null 2>&1
 history -c
 
-serverV=$(cat /root/vip_src/versi 2>/dev/null)
-echo "$serverV" > /opt/.ver
-echo "00" > /home/daily_reboot
-
 cd
 curl -sS ifconfig.me > /etc/myipvps
 curl -s ipinfo.io/city?token=75082b4831f909 > /etc/xray/city
 curl -s ipinfo.io/org?token=75082b4831f909 | cut -d " " -f 2-10 > /etc/xray/isp
 
+mkdir -p /etc/xray
+DOMAIN_NOW=$(cat /etc/xray/domain 2>/dev/null || echo "localhost")
+if [ ! -s /etc/xray/xray.crt ] || [ ! -s /etc/xray/xray.key ]; then
+    openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+        -keyout /etc/xray/xray.key -out /etc/xray/xray.crt \
+        -subj "/CN=${DOMAIN_NOW}" >/dev/null 2>&1 || true
+fi
+chmod 644 /etc/xray/xray.crt 2>/dev/null || true
+chmod 600 /etc/xray/xray.key 2>/dev/null || true
+
 # Aktifkan dan jalankan seluruh layanan inti di akhir instalasi
 systemctl daemon-reload
 for svc in ssh sshd dropbear stunnel4 nginx haproxy xray server-sldns udp-custom; do
+    systemctl unmask "$svc" >/dev/null 2>&1 || true
     systemctl enable "$svc" >/dev/null 2>&1 || true
     systemctl restart "$svc" >/dev/null 2>&1 || true
 done
+
 
 rm -f /root/tools.sh /root/setup.sh /root/pointing.sh /root/ssh-vpn.sh /root/ins-xray.sh /root/insshws.sh /root/set-br.sh /root/ohp.sh /root/update.sh /root/installsl.sh /root/udp-custom.sh >/dev/null 2>&1
 rm -rf /root/vip_src
