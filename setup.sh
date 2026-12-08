@@ -181,7 +181,7 @@ function Pasang(){
     clear
     start=$(date +%s)
     ln -fs /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
-    apt-get install -y git curl python3 >/dev/null 2>&1
+    apt-get install -y git curl python3 unzip >/dev/null 2>&1
 }
 
 function Installasi(){
@@ -310,7 +310,6 @@ function setup_ubuntu(){
 }
 
 function iinfo(){
-    # Ambil token & chat_id dari /etc/bot/.bot.db jika sudah terpasang
     if [ -f "/etc/bot/.bot.db" ]; then
         BOT_INFO=$(grep -E "^#bot#" /etc/bot/.bot.db | head -n1)
         KEY=$(echo "$BOT_INFO" | awk '{print $2}')
@@ -408,7 +407,12 @@ curl -sS ifconfig.me > /etc/myipvps
 curl -s ipinfo.io/city?token=75082b4831f909 > /etc/xray/city
 curl -s ipinfo.io/org?token=75082b4831f909 | cut -d " " -f 2-10 > /etc/xray/isp
 
-mkdir -p /etc/xray
+# Pemulihan otomatis SSL, Nginx, Xray, dan pembersihan Apache2
+systemctl stop apache2 2>/dev/null || true
+systemctl disable apache2 2>/dev/null || true
+apt-get purge -y apache2* >/dev/null 2>&1 || true
+
+mkdir -p /etc/xray /var/log/xray /etc/nginx/conf.d /var/www/html
 DOMAIN_NOW=$(cat /etc/xray/domain 2>/dev/null || echo "localhost")
 if [ ! -s /etc/xray/xray.crt ] || [ ! -s /etc/xray/xray.key ]; then
     openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
@@ -418,14 +422,88 @@ fi
 chmod 644 /etc/xray/xray.crt 2>/dev/null || true
 chmod 600 /etc/xray/xray.key 2>/dev/null || true
 
+if ! grep -q "events\s*{" /etc/nginx/nginx.conf 2>/dev/null; then
+    cat > /etc/nginx/nginx.conf << 'EOF'
+user www-data;
+worker_processes auto;
+pid /run/nginx.pid;
+events {
+    worker_connections 1024;
+}
+http {
+    sendfile on;
+    tcp_nopush on;
+    types_hash_max_size 2048;
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    access_log /var/log/nginx/access.log;
+    error_log /var/log/nginx/error.log;
+    include /etc/nginx/conf.d/*.conf;
+}
+EOF
+fi
+if [ ! -f /etc/nginx/conf.d/default.conf ]; then
+    cat > /etc/nginx/conf.d/default.conf << 'EOF'
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    root /var/www/html;
+    index index.html;
+}
+EOF
+fi
+
+if ! command -v xray >/dev/null 2>&1 && [ ! -x /usr/local/bin/xray ]; then
+    bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install >/dev/null 2>&1 || true
+fi
+
+if [ ! -s /etc/xray/config.json ]; then
+    UUID_DEF=$(cat /proc/sys/kernel/random/uuid)
+    cat > /etc/xray/config.json << EOF
+{
+  "log": {
+    "access": "/var/log/xray/access.log",
+    "error": "/var/log/xray/error.log",
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "port": 10000,
+      "listen": "127.0.0.1",
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "${UUID_DEF}"
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/vless"
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom"
+    }
+  ]
+}
+EOF
+fi
+
 # Aktifkan dan jalankan seluruh layanan inti di akhir instalasi
 systemctl daemon-reload
-for svc in ssh sshd dropbear stunnel4 nginx haproxy xray server-sldns udp-custom; do
+for svc in ssh sshd dropbear stunnel4 nginx haproxy xray server-sldns udp-custom badvpn1 badvpn2 badvpn3; do
     systemctl unmask "$svc" >/dev/null 2>&1 || true
     systemctl enable "$svc" >/dev/null 2>&1 || true
     systemctl restart "$svc" >/dev/null 2>&1 || true
 done
-
 
 rm -f /root/tools.sh /root/setup.sh /root/pointing.sh /root/ssh-vpn.sh /root/ins-xray.sh /root/insshws.sh /root/set-br.sh /root/ohp.sh /root/update.sh /root/installsl.sh /root/udp-custom.sh >/dev/null 2>&1
 rm -rf /root/vip_src
