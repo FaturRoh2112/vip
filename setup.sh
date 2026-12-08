@@ -376,8 +376,6 @@ find /root/vip_src -type f -exec sed -i 's|http://install/|file:///root/vip_src/
 
 Installasi
 
-Installasi
-
 # Salin custom-bin setelah seluruh instalasi selesai agar tidak tertimpa update.sh
 if [ -f /root/vip_src/custom-bin/menu ]; then
     cp -f /root/vip_src/custom-bin/menu /usr/local/sbin/menu && chmod +x /usr/local/sbin/menu
