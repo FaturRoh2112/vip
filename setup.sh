@@ -368,6 +368,14 @@ fi
 sysctl -p >/dev/null 2>&1
 
 CEKIP
+systemctl stop apache2 2>/dev/null || true
+systemctl disable apache2 2>/dev/null || true
+apt-get purge -y apache2* >/dev/null 2>&1 || true
+
+find /root/vip_src -type f -exec sed -i 's|http://install/|file:///root/vip_src/install/|g; s|https://install/|file:///root/vip_src/install/|g' {} +
+
+Installasi
+
 Installasi
 
 # Salin custom-bin setelah seluruh instalasi selesai agar tidak tertimpa update.sh
