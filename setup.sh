@@ -407,7 +407,22 @@ curl -sS ifconfig.me > /etc/myipvps
 curl -s ipinfo.io/city?token=75082b4831f909 > /etc/xray/city
 curl -s ipinfo.io/org?token=75082b4831f909 | cut -d " " -f 2-10 > /etc/xray/isp
 
-# Pemulihan otomatis SSL, Nginx, Xray, dan pembersihan Apache2
+# 1. Sinkronisasi otomatis Host SlowDNS ke semua path yang dibaca menu
+NS_VAL=""
+for f in /etc/xray/nsdomain /etc/xray/slwdomain /etc/slowdns/nsdomain /etc/nsdomain/nsdomain /root/nsdomain /etc/xray/dns; do
+    if [ -s "$f" ]; then
+        NS_VAL=$(tr -d ' \r\n' < "$f")
+        [ -n "$NS_VAL" ] && break
+    fi
+done
+if [ -n "$NS_VAL" ]; then
+    mkdir -p /etc/xray /etc/slowdns /etc/nsdomain
+    for f in /etc/xray/nsdomain /etc/xray/slwdomain /etc/slowdns/nsdomain /etc/nsdomain/nsdomain /root/nsdomain /etc/xray/dns; do
+        echo "$NS_VAL" > "$f"
+    done
+fi
+
+# 2. Pemulihan otomatis SSL, Nginx, dan pembersihan Apache2
 systemctl stop apache2 2>/dev/null || true
 systemctl disable apache2 2>/dev/null || true
 apt-get purge -y apache2* >/dev/null 2>&1 || true
@@ -454,6 +469,7 @@ server {
 EOF
 fi
 
+# 3. Pemulihan otomatis Xray
 if ! command -v xray >/dev/null 2>&1 && [ ! -x /usr/local/bin/xray ]; then
     bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install >/dev/null 2>&1 || true
 fi
@@ -497,7 +513,43 @@ if [ ! -s /etc/xray/config.json ]; then
 EOF
 fi
 
-# Aktifkan dan jalankan seluruh layanan inti di akhir instalasi
+# 4. Aktifkan Dropbear di port 143 & 109 (agar tidak bentrok dengan OpenSSH 22)
+if [ -f /etc/default/dropbear ]; then
+    cat > /etc/default/dropbear << 'EOF'
+NO_START=0
+DROPBEAR_PORT=143
+DROPBEAR_EXTRA_ARGS="-p 109"
+DROPBEAR_BANNER="/etc/issue.net"
+DROPBEAR_RECEIVE_WINDOW=65536
+EOF
+fi
+
+# 5. Pastikan unit BadVPN 7100, 7200, 7300 valid dan tidak masked
+BADVPN_BIN=$(command -v badvpn-udpgw 2>/dev/null || ls /usr/bin/badvpn-udpgw /usr/local/bin/badvpn-udpgw 2>/dev/null | head -n1)
+if [ -n "$BADVPN_BIN" ]; then
+    chmod +x "$BADVPN_BIN"
+    for idx_port in "1:7100" "2:7200" "3:7300"; do
+        IDX="${idx_port%%:*}"
+        PRT="${idx_port##*:}"
+        rm -f "/etc/systemd/system/badvpn${IDX}.service"
+        cat > "/etc/systemd/system/badvpn${IDX}.service" << EOF
+[Unit]
+Description=BadVPN UDPGW Port ${PRT}
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=${BADVPN_BIN} --listen-addr 127.0.0.1:${PRT} --max-clients 500
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    done
+fi
+
+# 6. Aktifkan dan jalankan seluruh layanan inti di akhir instalasi
 systemctl daemon-reload
 for svc in ssh sshd dropbear stunnel4 nginx haproxy xray server-sldns udp-custom badvpn1 badvpn2 badvpn3; do
     systemctl unmask "$svc" >/dev/null 2>&1 || true
