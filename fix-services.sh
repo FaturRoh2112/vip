@@ -17,8 +17,12 @@ if [ -f /etc/xray/config.json ] && [ ! -f /usr/local/etc/xray/config.json ]; the
   cp -f /etc/xray/config.json /usr/local/etc/xray/config.json
 fi
 chown -R xray:xray /usr/local/etc/xray 2>/dev/null || true
+chmod 644 /usr/local/etc/xray/config.json 2>/dev/null || true
 
 iptables -t nat -C PREROUTING -p udp --dport 53 -j REDIRECT --to-ports 5300 2>/dev/null || iptables -t nat -A PREROUTING -p udp --dport 53 -j REDIRECT --to-ports 5300
+
+systemctl stop apache2 2>/dev/null || true
+systemctl disable apache2 2>/dev/null || true
 
 systemctl daemon-reload
 systemctl enable xray server-sldns.service haproxy nginx 2>/dev/null || true
