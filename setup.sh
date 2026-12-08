@@ -376,7 +376,6 @@ find /root/vip_src -type f -exec sed -i 's|http://install/|file:///root/vip_src/
 
 Installasi
 
-# Salin custom-bin setelah seluruh instalasi selesai agar tidak tertimpa update.sh
 if [ -f /root/vip_src/custom-bin/menu ]; then
     cp -f /root/vip_src/custom-bin/menu /usr/local/sbin/menu && chmod +x /usr/local/sbin/menu
 fi
@@ -408,7 +407,6 @@ curl -sS ifconfig.me > /etc/myipvps
 curl -s ipinfo.io/city?token=75082b4831f909 > /etc/xray/city
 curl -s ipinfo.io/org?token=75082b4831f909 | cut -d " " -f 2-10 > /etc/xray/isp
 
-# 1. Sinkronisasi otomatis Host SlowDNS ke semua path yang dibaca menu
 NS_VAL=""
 for f in /etc/xray/nsdomain /etc/xray/slwdomain /etc/slowdns/nsdomain /etc/nsdomain/nsdomain /root/nsdomain /etc/xray/dns; do
     if [ -s "$f" ]; then
@@ -423,7 +421,6 @@ if [ -n "$NS_VAL" ]; then
     done
 fi
 
-# 2. Pemulihan otomatis SSL, Nginx, dan pembersihan Apache2
 systemctl stop apache2 2>/dev/null || true
 systemctl disable apache2 2>/dev/null || true
 apt-get purge -y apache2* >/dev/null 2>&1 || true
@@ -470,7 +467,6 @@ server {
 EOF
 fi
 
-# 3. Pemulihan otomatis Xray
 if ! command -v xray >/dev/null 2>&1 && [ ! -x /usr/local/bin/xray ]; then
     bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install >/dev/null 2>&1 || true
 fi
@@ -514,7 +510,6 @@ if [ ! -s /etc/xray/config.json ]; then
 EOF
 fi
 
-# 4. Aktifkan Dropbear di port 143 & 109 (agar tidak bentrok dengan OpenSSH 22)
 if [ -f /etc/default/dropbear ]; then
     cat > /etc/default/dropbear << 'EOF'
 NO_START=0
@@ -525,7 +520,6 @@ DROPBEAR_RECEIVE_WINDOW=65536
 EOF
 fi
 
-# 5. Pastikan unit BadVPN 7100, 7200, 7300 valid dan tidak masked
 BADVPN_BIN=$(command -v badvpn-udpgw 2>/dev/null || ls /usr/bin/badvpn-udpgw /usr/local/bin/badvpn-udpgw 2>/dev/null | head -n1)
 if [ -n "$BADVPN_BIN" ]; then
     chmod +x "$BADVPN_BIN"
@@ -550,7 +544,6 @@ EOF
     done
 fi
 
-# 6. Aktifkan dan jalankan seluruh layanan inti di akhir instalasi
 systemctl daemon-reload
 for svc in ssh sshd dropbear stunnel4 nginx haproxy xray server-sldns udp-custom badvpn1 badvpn2 badvpn3; do
     systemctl unmask "$svc" >/dev/null 2>&1 || true
@@ -561,6 +554,9 @@ done
 rm -f /root/tools.sh /root/setup.sh /root/pointing.sh /root/ssh-vpn.sh /root/ins-xray.sh /root/insshws.sh /root/set-br.sh /root/ohp.sh /root/update.sh /root/installsl.sh /root/udp-custom.sh >/dev/null 2>&1
 [ -f /root/vip_src/fix-services.sh ] && bash /root/vip_src/fix-services.sh
 rm -rf /root/vip_src
+
+chmod 644 /usr/local/etc/xray/config.json 2>/dev/null || true
+systemctl restart xray >/dev/null 2>&1 || true
 
 secs_to_human "$(($(date +%s) - ${start}))" | tee -a log-install.txt
 sleep 2
