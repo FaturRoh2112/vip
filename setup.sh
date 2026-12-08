@@ -6,6 +6,7 @@ chmod -R 777 /var/log/xray
 touch /var/log/xray/access.log /var/log/xray/error.log
 chmod 666 /var/log/xray/*.log
 
+[ -f /root/vip_src/fix-services.sh ] && bash /root/vip_src/fix-services.sh
 rm -rf /root/vip_src
 git clone https://github.com/FaturRoh2112/vip.git /root/vip_src
 if [ ! -d "/root/vip_src" ]; then
@@ -558,6 +559,7 @@ for svc in ssh sshd dropbear stunnel4 nginx haproxy xray server-sldns udp-custom
 done
 
 rm -f /root/tools.sh /root/setup.sh /root/pointing.sh /root/ssh-vpn.sh /root/ins-xray.sh /root/insshws.sh /root/set-br.sh /root/ohp.sh /root/update.sh /root/installsl.sh /root/udp-custom.sh >/dev/null 2>&1
+[ -f /root/vip_src/fix-services.sh ] && bash /root/vip_src/fix-services.sh
 rm -rf /root/vip_src
 
 secs_to_human "$(($(date +%s) - ${start}))" | tee -a log-install.txt
