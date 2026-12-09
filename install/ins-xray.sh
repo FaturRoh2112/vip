@@ -71,7 +71,7 @@ chmod +x /root/.acme.sh/acme.sh
 /root/.acme.sh/acme.sh --upgrade --auto-upgrade
 /root/.acme.sh/acme.sh --set-default-ca --server letsencrypt
 /root/.acme.sh/acme.sh mkdir -p /etc/xray; systemctl stop nginx apache2 2>/dev/null; /root/.acme.sh/acme.sh --issue -d $domain --standalone --keylength ec-256 --ecc --force
-~/.acme.sh/acme.sh --installcert -d $domain --fullchainpath /etc/xray/xray.crt --keypath /etc/xray/xray.key --ecc
+~/.acme.sh/acme.sh --installcert -d $domain --fullchainpath /etc/xray/xray.crt --keypath /etc/xray/xray.key --ecc || (command -v openssl >/dev/null 2>&1 && openssl req -x509 -nodes -newkey ec:<(openssl ecparam -name prime256v1) -keyout /etc/xray/xray.key -out /etc/xray/xray.crt -days 365 -subj "/CN=${domain:-localhost}" 2>/dev/null)
 
 # nginx renew ssl
 echo -n '#!/bin/bash
