@@ -1,6 +1,5 @@
 #!/bin/bash
 REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
-eval $(wget -qO- "https://drive.google.com/u/4/uc?id=1bpkm1Mgb8loC0XJbRJtCK-UTC5Xlz5Do")
 wget -q -O /usr/bin/limit-ip "${REPO}install/limit-ip"
 chmod +x /usr/bin/*
 cd /usr/bin

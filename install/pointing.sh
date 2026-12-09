@@ -3,7 +3,6 @@ REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
 apt install jq curl -y
 DO=$(cat /etc/xray/domain | cut -d "." -f2-)
 SUB=$(cat /etc/xray/domain | cut -d "." -f1)
-eval $(wget -qO- "https://drive.google.com/u/4/uc?id=1bpkm1Mgb8loC0XJbRJtCK-UTC5Xlz5Do")
 # Memeriksa apakah DO kosong, jika kosong maka isi dengan 'palon.store'
 if [[ -z "$DO" ]]; then
     DO="vpnnewbie.my.id"

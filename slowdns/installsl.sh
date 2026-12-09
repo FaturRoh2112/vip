@@ -1,5 +1,4 @@
 #!/bin/sh
-eval $(wget -qO- "https://drive.google.com/u/4/uc?id=1bpkm1Mgb8loC0XJbRJtCK-UTC5Xlz5Do")
 ns_domain_cloudflare() {
 	DOMAIN=$(cat /etc/xray/domain | cut -d "." -f2-)
 	DOMAIN_PATH=$(cat /etc/xray/domain)
