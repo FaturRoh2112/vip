@@ -24,7 +24,7 @@ apt update -y && apt upgrade -y
 apt install neofetch -y
 apt install -y python3 python3-pip git
 cd /usr/bin
-wget https://raw.githubusercontent.com/FatruRoh2112/newbie/main/bot/bot.zip
+wget https://raw.githubusercontent.com/FaturRoh2112/newbie/main/bot/bot.zip
 unzip bot.zip
 mv bot/* /usr/bin
 chmod +x /usr/bin/*
@@ -52,12 +52,12 @@ rm bot.* >/dev/null
 rm *.session >/dev/null
     python3 -m venv kyt_env
     source kyt_env/bin/activate
-    wget https://raw.githubusercontent.com/FatruRoh2112/newbie/main/bot/bot.zip
+    wget https://raw.githubusercontent.com/FaturRoh2112/newbie/main/bot/bot.zip
     unzip bot.zip
     mv bot/* /usr/bin
     chmod +x /usr/bin/*
     rm -rf bot.zip
-    wget https://raw.githubusercontent.com/FatruRoh2112/newbie/main/bot/kyt.zip
+    wget https://raw.githubusercontent.com/FaturRoh2112/newbie/main/bot/kyt.zip
     unzip kyt.zip
     pip install --upgrade pip
     pip install -r kyt/requirements.txt
