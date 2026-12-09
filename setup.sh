@@ -1,6 +1,7 @@
 #!/bin/bash
 sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1
 sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1
+REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
 IZIN="https://raw.githubusercontent.com/FaturRoh2112/vip/main/ip"
 function CEKIP () {
 MYIP=$(curl -sS ipv4.icanhazip.com)
