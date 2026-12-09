@@ -1,4 +1,5 @@
 #!/bin/bash
+REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
 
 #Optimasi Speed By NEWBIE VPN 
 Add_To_New_Line(){

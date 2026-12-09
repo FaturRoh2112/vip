@@ -1,4 +1,5 @@
 #!/bin/bash
+REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
 apt install jq curl -y
 DO=$(cat /etc/xray/domain | cut -d "." -f2-)
 SUB=$(cat /etc/xray/domain | cut -d "." -f1)

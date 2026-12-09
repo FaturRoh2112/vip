@@ -1,4 +1,5 @@
 #!/bin/bash
+REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
 # Mod By NEWBIE VPN 
 
 # By NEWBIE VPN 

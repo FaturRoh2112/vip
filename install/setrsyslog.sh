@@ -1,4 +1,5 @@
 #!/bin/bash
+REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
 
 # Fungsi untuk mendeteksi sistem operasi dan versinya
 detect_os() {

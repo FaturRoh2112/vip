@@ -1,4 +1,5 @@
 #!/bin/bash
+REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
 
 # File log SSH
 LOG_FILE="/tmp/login.db"
