@@ -411,3 +411,38 @@ rm /root/scdomain > /dev/null 2>&1
 fi
 clear
 rm -r ins-xray.sh
+
+mkdir -p /usr/local/bin /etc/xray /var/log/xray /usr/local/etc/xray
+if [ ! -x /usr/local/bin/xray ]; then
+    curl -fsSL "https://github.com/XTLS/Xray-core/releases/download/v24.10.31/Xray-linux-64.zip" -o /tmp/xray_fb.zip 2>/dev/null || \
+    curl -fsSL "https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip" -o /tmp/xray_fb.zip 2>/dev/null || true
+    if [ -s /tmp/xray_fb.zip ]; then
+        mkdir -p /tmp/xray_fb_bin
+        unzip -oq /tmp/xray_fb.zip -d /tmp/xray_fb_bin >/dev/null 2>&1 || true
+        [ -f /tmp/xray_fb_bin/xray ] && install -m 755 /tmp/xray_fb_bin/xray /usr/local/bin/xray
+        rm -rf /tmp/xray_fb.zip /tmp/xray_fb_bin
+    fi
+fi
+
+if [ ! -s /etc/systemd/system/xray.service ] && [ -x /usr/local/bin/xray ]; then
+cat << 'SVC' > /etc/systemd/system/xray.service
+[Unit]
+Description=Xray Service
+After=network.target nss-lookup.target
+
+[Service]
+User=root
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ExecStart=/usr/local/bin/xray run -config /usr/local/etc/xray/config.json
+Restart=on-failure
+RestartPreventExitStatus=23
+
+[Install]
+WantedBy=multi-user.target
+SVC
+fi
+
+systemctl daemon-reload >/dev/null 2>&1 || true
+systemctl enable xray >/dev/null 2>&1 || true
