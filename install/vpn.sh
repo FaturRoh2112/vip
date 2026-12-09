@@ -1,8 +1,8 @@
 #!/bin/bash
 REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
-# Mod By NEWBIE VPN 
+# Mod By Fathurrohman 
 
-# By NEWBIE VPN 
+# By Fathurrohman 
 # ==================================================
 # Link Hosting Kalian
 

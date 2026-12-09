@@ -27,7 +27,7 @@ chmod +x /usr/local/bin/ws
 # Installing Service
 cat > /etc/systemd/system/ws.service << END
 [Unit]
-Description=Proxy Mod By Newbie Store 
+Description=Proxy Mod By Fathurrohman 
 Documentation=https://t.me/newbie_store24
 After=network.target nss-lookup.target
 
@@ -55,7 +55,7 @@ chmod +x /usr/local/bin/ws-ovpn
 # Installing Service
 cat > /etc/systemd/system/ws-ovpn.service << END
 [Unit]
-Description=Proxy Mod By NEWBIE STORE
+Description=Proxy Mod By FATHURROHMAN
 Documentation=https://t.me/newbie_store24
 After=network.target nss-lookup.target
 
