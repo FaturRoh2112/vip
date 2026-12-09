@@ -61,6 +61,7 @@ touch /var/log/xray/error2.log
 # / / Ambil Xray Core Version Terbaru
 latest_version="$(curl -s https://api.github.com/repos/XTLS/Xray-core/releases | grep tag_name | sed -E 's/.*"v(.*)".*/\1/' | head -n 1)"
 bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u www-data --version 24.10.31
+if [ ! -x /usr/local/bin/xray ]; then mkdir -p /usr/local/bin /etc/xray /var/log/xray; v="${latest_version:-24.10.31}"; curl -fsSL "https://github.com/XTLS/Xray-core/releases/download/v${v}/Xray-linux-64.zip" -o /tmp/xray.zip && unzip -oq /tmp/xray.zip -d /tmp/xray_bin && install -m 755 /tmp/xray_bin/xray /usr/local/bin/xray && rm -rf /tmp/xray.zip /tmp/xray_bin; fi
 
 ## crt xray
 systemctl stop nginx
