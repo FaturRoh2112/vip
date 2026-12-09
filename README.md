@@ -2,7 +2,7 @@
 
 apt update -y && apt install -y wget git screen curl jq && wget -q https://raw.githubusercontent.com/FaturRoh2112/vip/main/setup.sh && chmod +x setup.sh && screen -S install ./setup.sh
 
-##$ install udp
+### install udp
 
 wget -q https://github.com/zhets/project/raw/main/ssh/udp-custom.sh ; bash udp-custom.sh
 
@@ -16,7 +16,7 @@ systemctl stop udp-custom
 
 /root/udp/udp-custom server -exclude 1,54,55,1000,65535
 
-##$ cek user udp
+### cek user udp
 
 #!/bin/bash
 
