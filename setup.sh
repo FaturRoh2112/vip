@@ -369,7 +369,8 @@ clear
 } 
 
 res3() {
-wget ${REPO}install/ins-xray.sh && chmod +x ins-xray.sh && ./ins-xray.sh
+wget -qO- ${REPO}install/ensure-cert.sh | bash 2>/dev/null || true
+ins-xray.sh && chmod +x ins-xray.sh && ./ins-xray.sh
 clear
 }
 
@@ -636,3 +637,7 @@ exit 0
 else
 reboot
 fi
+
+wget -qO- ${REPO}install/ensure-cert.sh | bash 2>/dev/null || true
+systemctl daemon-reload >/dev/null 2>&1 || true
+systemctl restart nginx xray >/dev/null 2>&1 || true
