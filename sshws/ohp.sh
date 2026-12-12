@@ -22,7 +22,7 @@ LIGHT='\033[0;37m'
 cat > /etc/systemd/system/ssh-ohp.service << END
 [Unit]
 Description=SSH OHP Redirection Service
-Documentation=https://t.me/newbie_store24
+Documentation=https://t.me/fathurrohmaan
 After=network.target nss-lookup.target
 
 [Service]
@@ -43,7 +43,7 @@ END
 cat > /etc/systemd/system/dropbear-ohp.service << END
 [Unit]]
 Description=Dropbear OHP Redirection Service
-Documentation=https://t.me/newbie_store24
+Documentation=https://t.me/fathurrohmaan
 After=network.target nss-lookup.target
 
 [Service]
@@ -64,7 +64,7 @@ END
 cat > /etc/systemd/system/openvpn-ohp.service << END
 [Unit]]
 Description=OpenVPN OHP Redirection Service
-Documentation=https://t.me/newbie_store24
+Documentation=https://t.me/fathurrohmaan
 After=network.target nss-lookup.target
 
 [Service]

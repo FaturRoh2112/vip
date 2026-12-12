@@ -531,7 +531,7 @@ Pass    : fatur
  WARUNG VPN SCRIPT  
 ────────────────────
 Automatic Notification from Github</code>
-"'&reply_markup={"inline_keyboard":[[{"text":"🔥ᴏʀᴅᴇʀ","url":"https://t.me/Newbie_Store24"},{"text":"🔥GRUP","url":"https://t.me/newbielearning"}]]}'
+"'&reply_markup={"inline_keyboard":[[{"text":"🔥ᴏʀᴅᴇʀ","url":"https://t.me/fathurrohmaan"},{"text":"🔥GRUP","url":"https://t.me/fathurrohmaan"}]]}'
 curl -s --max-time $TIMES -d "chat_id=$CHATID&disable_web_page_preview=1&text=$TEXT&parse_mode=html" $URL >/dev/null
 clear
 }

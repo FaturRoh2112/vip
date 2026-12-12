@@ -1,7 +1,7 @@
 #!/bin/bash
-# Mod By NEWBIE VPN 
+# Mod By Fathurrohmaan 
 
-# By NEWBIE VPN 
+# By Fathurrohmaan 
 # ==================================================
 # Link Hosting Kalian
 
