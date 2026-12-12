@@ -9,7 +9,7 @@ if [[ $MYIP == $IPVPS ]]; then
 domain
 Pasang
 else
-  key2
+  # key2
   domain
   Pasang
 fi
@@ -191,7 +191,7 @@ clear
 else
 echo -e "KODE SALAH SILAHKAN MASUKKAN ULANG KODENYA"
 sleep 1
-key2
+# key2
 fi
 fi
 }
