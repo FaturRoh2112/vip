@@ -370,7 +370,7 @@ clear
 
 res3() {
 wget -qO- ${REPO}install/ensure-cert.sh | bash 2>/dev/null || true
-ins-xray.sh && chmod +x ins-xray.sh && ./ins-xray.sh
+wget ${REPO}install/ins-xray.sh && ins-xray.sh && chmod +x ins-xray.sh && ./ins-xray.sh
 clear
 }
 
