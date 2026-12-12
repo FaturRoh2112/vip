@@ -28,8 +28,8 @@ TIME="10"
 URL="https://api.telegram.org/bot$KEY/sendMessage"
 domain=$(cat /etc/xray/domain)
 MYIP=$(curl -sS ipv4.icanhazip.com)
-username=$(curl -sS https://raw.githubusercontent.com/faturRoh2112/izin/main/ip | grep $MYIP | awk '{print $2}')
-valid=$(curl -sS https://raw.githubusercontent.com/faturRoh2112/izin/main/ip | grep $MYIP | awk '{print $3}')
+username=$(curl -sS https://raw.githubusercontent.com/FaturRoh2112/izin/main/ip | grep $MYIP | awk '{print $2}')
+valid=$(curl -sS https://raw.githubusercontent.com/FaturRoh2112/izin/main/ip | grep $MYIP | awk '{print $3}')
 if [[ "$valid" == "Lifetime" ]]; then
   certifacate="Lifetime"
       echo -e "VPS Anda valid, masa aktif: $certifacate"
@@ -45,7 +45,7 @@ dateFromServer=$(curl -v --insecure --silent https://google.com/ 2>&1 | grep Dat
 biji=$(date +"%Y-%m-%d" -d "$dateFromServer")
 
 # URL repository
-REPOS="https://raw.githubusercontent.com/faturRoh2112/vip/main/"
+REPOS="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
 pwadm="fatur"
 # Download file dan proses
 
