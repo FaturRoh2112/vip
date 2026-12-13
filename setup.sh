@@ -1,18 +1,11 @@
 #!/bin/bash
 sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1
 sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1
-eval $(wget -qO- "https://drive.google.com/u/4/uc?id=1bpkm1Mgb8loC0XJbRJtCK-UTC5Xlz5Do")
+# eval $(wget -qO- "https://drive.google.com/u/4/uc?id=1bpkm1Mgb8loC0XJbRJtCK-UTC5Xlz5Do")
+REPO="https://raw.githubusercontent.com/FaturRoh2112/vip/main/"
 function CEKIP () {
-MYIP=$(curl -sS ipv4.icanhazip.com)
-IPVPS=$(curl -sS $IZIN | grep $MYIP | awk '{print $4}')
-if [[ $MYIP == $IPVPS ]]; then
 domain
 Pasang
-else
-  # key2
-  domain
-  Pasang
-fi
 }
 clear
 red='\e[1;31m'
