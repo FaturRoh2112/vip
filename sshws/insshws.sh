@@ -1,78 +1,32 @@
 #!/bin/bash
-# Proxy For Edukasi & Imclass
 file_path="/etc/handeling"
-
-# Cek apakah file ada
 if [ ! -f "$file_path" ]; then
-    # Jika file tidak ada, buat file dan isi dengan dua baris
-    echo -e "Warung VPN Connected\nGreen" | sudo tee "$file_path" > /dev/null
-    echo "File '$file_path' berhasil dibuat."
-else
-    # Jika file ada, cek apakah isinya kosong
-    if [ ! -s "$file_path" ]; then
-        # Jika file ada tetapi kosong, isi dengan dua baris
-        echo -e "SPS Server Connected\nGreen" | sudo tee "$file_path" > /dev/null
-        echo "File '$file_path' kosong dan telah diisi."
-    else
-        # Jika file ada dan berisi data, tidak lakukan apapun
-        echo "File '$file_path' sudah ada dan berisi data."
-    fi
+  echo -e "Warung VPN Connected\nGreen" | tee "$file_path" > /dev/null
+elif [ ! -s "$file_path" ]; then
+  echo -e "SPS Server Connected\nGreen" | tee "$file_path" > /dev/null
 fi
-# Link Hosting Kalian
-sudo apt install python3
 
-wget -O /usr/local/bin/ws "https://raw.githubusercontent.com/FaturRoh2112/vip/main/sshws/ws"
-chmod +x /usr/local/bin/ws
+apt-get update -y && apt-get install -y python3 curl wget
 
-# Installing Service
-cat > /etc/systemd/system/ws.service << END
+wget -q -O /usr/local/bin/ws-ssh.py "https://raw.githubusercontent.com/FaturRoh2112/vip/main/sshws/ws-ssh.py"
+chmod +x /usr/local/bin/ws-ssh.py
+
+cat <<'END' > /etc/systemd/system/ws.service
 [Unit]
-Description=Proxy Mod By Fathurrohmaan 
+Description=Proxy WebSocket SSH By Fathurrohmaan
 Documentation=https://t.me/fathurrohmaan
 After=network.target nss-lookup.target
 
 [Service]
 Type=simple
-User=root
-CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
-AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
-NoNewPrivileges=true
-ExecStart=/usr/local/bin/ws
-Restart=on-failure
+ExecStart=/usr/bin/python3 /usr/local/bin/ws-ssh.py
+Restart=always
+RestartSec=3
 
 [Install]
 WantedBy=multi-user.target
 END
 
 systemctl daemon-reload
-systemctl enable ws.service
-systemctl start ws.service
-systemctl restart ws.service
-
-wget -O /usr/local/bin/ws-ovpn "https://raw.githubusercontent.com/FaturRoh2112/vip/main/sshws/ws"
-chmod +x /usr/local/bin/ws-ovpn
-
-# Installing Service
-cat > /etc/systemd/system/ws-ovpn.service << END
-[Unit]
-Description=Proxy Mod By Fathurrohmaan
-Documentation=https://t.me/fathurrohmaan
-After=network.target nss-lookup.target
-
-[Service]
-Type=simple
-User=root
-CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
-AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
-NoNewPrivileges=true
-ExecStart=/usr/local/bin/ws-ovpn 2086
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
-END
-
-systemctl daemon-reload
-systemctl enable ws-ovpn
-systemctl restart ws-ovpn
-
+systemctl enable ws
+systemctl restart ws
